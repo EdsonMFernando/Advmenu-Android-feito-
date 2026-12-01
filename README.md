@@ -1,5 +1,7 @@
 # Advmenu Android — APKs prontos (Releases)
 
+> Build de 2026-12-01: inclui varredura de emuladores por prefixo (RetroArch aarch64, forks, versoes de loja), gamepad analogico/digital e snapshots por sistema.
+
 Este repositorio publica os APKs PRONTOS do projeto Advmenu Android.
 Os downloads ficam na aba **Releases** (release `latest`) — publicos,
 sem login.
