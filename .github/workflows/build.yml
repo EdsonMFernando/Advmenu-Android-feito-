@@ -48,8 +48,11 @@ jobs:
         run: |
           gh release view latest -R ${{ github.repository }} >/dev/null 2>&1 \
             || gh release create latest -R ${{ github.repository }} --title "APKs prontos" --notes "Downloads publicos (sem login)" || true
+          n=0
           for apk in $(find android-project -name "*.apk"); do
-            gh release upload latest "$apk" -R ${{ github.repository }} --clobber
+            n=$((n+1))
+            cp "$apk" "Advmenu-Plus-$n.apk"
+            gh release upload latest "Advmenu-Plus-$n.apk" -R ${{ github.repository }} --clobber
           done
 
   extras:
