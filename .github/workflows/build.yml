@@ -1,0 +1,83 @@
+name: Build e Publicar APKs (fonte vem do Advmenu-plus-atualizado-)
+
+# Puxa o codigo-fonte completo do repositorio de desenvolvimento, compila
+# e publica TODOS os APKs na pagina de Releases (tag "latest") deste
+# repositorio — download publico, sem login.
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 9 * * *'   # diariamente: pega o estado mais recente do fonte
+
+permissions:
+  contents: write
+
+env:
+  SRC: EdsonMFernando/Advmenu-plus-atualizado-
+
+jobs:
+  advmame-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar fonte do repositorio de desenvolvimento
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SRC }}
+          ref: main
+
+      - name: Vendor SDL2 (fontes de terceiros)
+        run: bash android-project/tools/sync-vendor.sh
+
+      - name: JDK 17 + Android SDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compilar APK Advmenu Plus
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-34" "build-tools;34.0.0" "ndk;26.3.11579264" >/dev/null
+          gradle --no-daemon -p android-project assembleDebug || \
+          gradle --no-daemon -p android-project assembleRelease || true
+          find android-project -name "*.apk" -exec ls -la {} \;
+
+      - name: Publicar APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest -R ${{ github.repository }} >/dev/null 2>&1 \
+            || gh release create latest -R ${{ github.repository }} --title "APKs prontos" --notes "Downloads publicos (sem login)" || true
+          for apk in $(find android-project -name "*.apk"); do
+            gh release upload latest "$apk" -R ${{ github.repository }} --clobber
+          done
+
+  extras:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: RetroArch oficial + Eden + PS3/PS2 Android
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out
+          # RetroArch oficial
+          curl -fsSL "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk" \
+            -o out/RetroArch-1.22.2-arm64.apk || true
+          curl -fsSL "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_neon.apk" \
+            -o out/RetroArch-1.22.2-armv7-neon.apk || true
+          # Eden (Switch) mais recente
+          url=$(curl -fsSL "https://git.eden-emu.dev/api/v1/repos/eden-emu/eden/releases/latest" \
+            | grep -oE '"browser_download_url":"[^"]+\.apk"' | grep -oE 'https[^"]+' | head -n 1) || true
+          [ -n "$url" ] && curl -fsSL "$url" -o out/eden-latest.apk || true
+          # PS3/PS2 Android (releases oficiais dos projetos)
+          curl -fsSL "https://github.com/RPCS3-Android/rpcs3-android/releases/download/alpha-7/rpcs3-release.apk" \
+            -o out/rpcs3-android-alpha7.apk || true
+          curl -fsSL "https://github.com/aenu1/aps3e/releases/download/2.43/2.43.apk" -o out/aps3e-2.43.apk || true
+          curl -fsSL "https://github.com/ARMSX2/ARMSX3/releases/download/1.7.3/ARMSX3-1.7.3-a13-armv8.2-sdk33.apk" \
+            -o out/armsx3-1.7.3.apk || true
+          ls -la out || true
+          gh release view latest -R ${{ github.repository }} >/dev/null 2>&1 \
+            || gh release create latest -R ${{ github.repository }} --title "APKs prontos" --notes "Downloads publicos (sem login)" || true
+          gh release upload latest out/*.apk -R ${{ github.repository }} --clobber || true
+
