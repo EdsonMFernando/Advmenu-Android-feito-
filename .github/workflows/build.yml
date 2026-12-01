@@ -71,8 +71,9 @@ jobs:
             -o out/RetroArch-1.22.2-armv7-neon.apk || true
           # Eden (Switch) mais recente
           url=$(curl -fsSL "https://git.eden-emu.dev/api/v1/repos/eden-emu/eden/releases/latest" \
-            | grep -oE '"browser_download_url":"[^"]+\.apk"' | grep -oE 'https[^"]+' | head -n 1) || true
-          [ -n "$url" ] && curl -fsSL "$url" -o out/eden-latest.apk || true
+            | grep -oE '"browser_download_url":"[^"]+\.apk"' | grep -oE 'https[^"]+' \
+            | grep -i "android" | grep -iE "arm64|aarch64" | grep -viE "chromeos|x86" | head -n 1) || true
+          [ -n "$url" ] && curl -fsSL "$url" -o out/eden-android-arm64.apk || true
           # PS3/PS2 Android (releases oficiais dos projetos)
           curl -fsSL "https://github.com/RPCS3-Android/rpcs3-android/releases/download/alpha-7/rpcs3-release.apk" \
             -o out/rpcs3-android-alpha7.apk || true
