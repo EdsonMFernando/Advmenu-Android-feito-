@@ -80,9 +80,9 @@ jobs:
         run: |
           gh release view latest -R ${{ github.repository }} >/dev/null 2>&1 \
             || gh release create latest -R ${{ github.repository }} --title "APKs prontos" --notes "Downloads publicos (sem login)" || true
-          gh release delete-asset latest Advmenu-Plus.apk -R ${{ github.repository }} -y >/dev/null 2>&1 || true
-          cp android-project/app/build/outputs/apk/debug/app-debug.apk Advmenu-Plus.apk
-          gh release upload latest Advmenu-Plus.apk -R ${{ github.repository }} --clobber
+          gh release delete-asset latest REVOLUTION-ARCADE.apk -R ${{ github.repository }} -y >/dev/null 2>&1 || true
+          cp android-project/app/build/outputs/apk/debug/app-debug.apk REVOLUTION-ARCADE.apk
+          gh release upload latest REVOLUTION-ARCADE.apk -R ${{ github.repository }} --clobber
 
   extras:
     runs-on: ubuntu-latest
