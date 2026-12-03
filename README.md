@@ -1,14 +1,14 @@
-# Advmenu Android — APKs prontos (Releases)
+# REVOLUTION ARCADE — APKs prontos (Releases)
 
 > Build de 2026-12-01: inclui varredura de emuladores por prefixo (RetroArch aarch64, forks, versoes de loja), gamepad analogico/digital e snapshots por sistema.
 
-Este repositorio publica os APKs PRONTOS do projeto Advmenu Android.
+Este repositorio publica os APKs PRONTOS do projeto REVOLUTION ARCADE.
 Os downloads ficam na aba **Releases** (release `latest`) — publicos,
 sem login.
 
 | Arquivo | O que e |
 |---|---|
-| `advancemame*-debug.apk` | **Advmenu Plus** (front-end + MAME 0.106 embutido) |
+| `advancemame*-debug.apk` | **REVOLUTION ARCADE** (front-end + MAME 0.106 embutido) |
 | `RetroArch-1.22.2-*.apk` | RetroArch OFICIAL (arm64 e armv7) |
 | `eden-latest.apk` | Eden (Switch 1) mais recente |
 | `rpcs3-android-alpha7.apk` | PS3 no Android (RPCS3-Android) |
@@ -31,3 +31,7 @@ compilacao no CI de desenvolvimento; entra nesta release assim que fechar.
 4. Mídias (EmuMovies) em snapshot/ ou snapshot/<sistema>/
 5. BIOS/firmware: instalar manualmente em cada emulador (RetroArch:
    Android/data/com.retroarch/files/system/)
+
+---
+
+REVOLUTION ARCADE — criado por EDSON MARQUES FERNANDO.
